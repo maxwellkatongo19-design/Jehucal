@@ -1,0 +1,2750 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f9e9e7">
+
+<title>A Little Something For You ♡</title>
+
+<!-- GOOGLE FONTS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0"
+rel="stylesheet">
+
+<!-- CONFETTI -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+
+/* =====================================
+   01. GLOBAL FOUNDATION
+===================================== */
+
+:root {
+  --blush: #f9e9e7;
+  --pink: #f4d3d4;
+  --pink-deep: #dfaaaa;
+  --pink-dark: #bc858e;
+  --cream: #fffaf2;
+  --white: #ffffff;
+  --gold: #bd9660;
+  --gold-light: #e5c99b;
+  --charcoal: #302727;
+  --muted: #8c7775;
+  --soft-shadow: 0 15px 45px rgba(93, 54, 57, 0.10);
+  --round: 24px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 30px;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--charcoal);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+body.locked {
+  overflow: hidden;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.section {
+  width: min(1100px, 90%);
+  margin: auto;
+  padding: 85px 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.eyebrow {
+  color: var(--pink-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 13px;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 6vw, 46px);
+  font-weight: 600;
+}
+
+.section-heading p {
+  max-width: 500px;
+  margin: 12px auto 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.gold-text {
+  color: var(--gold);
+}
+
+/* =====================================
+   02. INTRO PRELOADER
+===================================== */
+
+#introScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background:
+    radial-gradient(circle at 20% 20%, #fff9f4 0, transparent 40%),
+    radial-gradient(circle at 80% 80%, #f1d4d3 0, transparent 45%),
+    var(--blush);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+#introScreen.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-content {
+  text-align: center;
+  width: 100%;
+}
+
+.intro-small {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 25px;
+  opacity: 0;
+  animation: introFade .8s .2s forwards;
+}
+
+.intro-sentence {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(5px, 2vw, 13px);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 8vw, 65px);
+  font-style: italic;
+  color: var(--charcoal);
+}
+
+.intro-word {
+  display: inline-block;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.intro-word:nth-child(1) {
+  animation: enterLeft .85s .7s var(--ease) forwards;
+}
+
+.intro-word:nth-child(2) {
+  animation: enterBottom .65s 1.55s var(--ease) forwards;
+}
+
+.intro-word:nth-child(3) {
+  animation: enterRight .85s 2.2s var(--ease) forwards;
+}
+
+.intro-word:nth-child(4) {
+  color: var(--gold);
+  animation: enterTop .8s 3.05s var(--ease) forwards;
+}
+
+.intro-sentence.pulse-once {
+  animation: sentencePulse .65s ease;
+}
+
+@keyframes enterLeft {
+  from { opacity: 0; transform: translateX(-100px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes enterBottom {
+  from { opacity: 0; transform: translateY(65px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes enterRight {
+  from { opacity: 0; transform: translateX(100px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes enterTop {
+  from { opacity: 0; transform: translateY(-55px) scale(.8); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes sentencePulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  35% { transform: scale(1.055); opacity: .65; }
+}
+
+@keyframes introFade {
+  to { opacity: 1; }
+}
+
+.intro-heart {
+  color: var(--pink-dark);
+  font-size: 22px;
+  margin-top: 30px;
+  animation: heartBeat 1.5s infinite;
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+/* =====================================
+   03. PASSWORD GATEKEEPER
+===================================== */
+
+#lockScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background:
+    radial-gradient(circle at 15% 15%, #fff8f2, transparent 40%),
+    radial-gradient(circle at 85% 85%, #f0d0d0, transparent 45%),
+    var(--blush);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  opacity: 1;
+  transition: opacity .8s ease, visibility .8s ease;
+}
+
+#lockScreen.unlocking {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.lock-card {
+  width: min(420px, 100%);
+  background: rgba(255, 250, 242, .85);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  padding: 42px 28px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: var(--soft-shadow);
+}
+
+.lock-icon {
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 25px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--golrgba(59, 117, 45, 0.25)d);
+  background: var(--pink);
+  box-shadow: 0 8px 25px rgba(189,150,96,.25);
+}
+
+.lock-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lock-card h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 31px;
+  margin-bottom: 10px;
+}
+
+.lock-card > p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.password-wrap {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+#passwordInput {
+  width: 100%;
+  padding: 16px 18px;
+  background: white;
+  border: 1px solid #ecd9d4;
+  border-radius: 14px;
+  text-align: center;
+  letter-spacing: 3px;
+  font-size: 15px;
+  color: var(--charcoal);
+}
+
+.primary-btn {
+  width: 100%;
+  padding: 15px;
+  background: var(--charcoal);
+  color: white;
+  border-radius: 14px;
+  font-weight: 700;
+  transition: transform .3s var(--ease), background .3s;
+}
+
+.primary-btn:hover {
+  background: var(--pink-dark);
+  transform: translateY(-2px);
+}
+
+.hint-btn {
+  margin-top: 17px;
+  background: transparent;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.lock-message {
+  min-height: 36px;
+  padding-top: 15px;
+  color: var(--pink-dark);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.lock-shake {
+  animation: lockShake .4s ease;
+}
+
+@keyframes lockShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  50% { transform: translateX(7px); }
+  75% { transform: translateX(-4px); }
+}
+
+/* =====================================
+   04. HERO SECTION
+===================================== */
+
+#mainWebsite {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s ease;
+}
+
+#mainWebsite.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hero {
+  min-height: 100svh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px 75px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 15% 20%, #fff6ef, transparent 35%),
+    radial-gradient(circle at 85% 75%, #f0d3d2, transparent 40%),
+    var(--blush);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 750px;
+}
+
+.hero-tag {
+  display: inline-block;
+  padding: 9px 17px;
+  border: 1px solid rgba(189,150,96,.35);
+  border-radius: 50px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 7vw, 62px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.hero-name {
+  display: block;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(75px, 17vw, 130px);
+  line-height: 1.2;
+  font-weight: 400;
+  color: var(--gold);
+  text-shadow: 2px 5px 18px rgba(189,150,96,.15);
+  margin: 5px 0 10px;
+}
+
+.hero-description {
+  max-width: 490px;
+  margin: 18px auto 30px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.hero-question {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 5vw, 30px);
+  margin: 25px 0;
+}
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  min-height: 65px;
+}
+
+.yes-btn,
+.no-btn {
+  min-width: 155px;
+  padding: 15px 22px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.yes-btn {
+  color: white;
+  background: var(--pink-dark);
+  box-shadow: 0 8px 22px rgba(188,133,142,.25);
+  transition: transform .3s var(--ease);
+}
+
+.yes-btn:hover {
+  transform: translateY(-4px) scale(1.04);
+}
+
+.no-btn {
+  background: white;
+  color: var(--charcoal);
+  border: 1px solid #eadbd7;
+  position: relative;
+  z-index: 5;
+  transition: transform .13s cubic-bezier(.2, 1.6, .4, 1);
+  will-change: transform;
+  touch-action: manipulation;
+}
+
+.tease-message {
+  min-height: 25px;
+  margin-top: 15px;
+  color: var(--pink-dark);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.yes-response {
+  display: none;
+  margin: 25px auto 0;
+  padding: 20px;
+  max-width: 430px;
+  background: rgba(255,255,255,.7);
+  border-radius: 18px;
+  color: var(--pink-dark);
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.yes-response.show {
+  display: block;
+  animation: responseIn .6s var(--ease);
+}
+
+@keyframes responseIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-decoration {
+  position: absolute;
+  color: rgba(189,150,96,.35);
+  pointer-events: none;
+  animation: floatDecoration 5s ease-in-out infinite;
+}
+
+.hero-decoration.one {
+  top: 15%;
+  left: 9%;
+  font-size: 35px;
+}
+
+.hero-decoration.two {
+  right: 10%;
+  bottom: 18%;
+  font-size: 28px;
+  animation-delay: 1.5s;
+}
+
+@keyframes floatDecoration {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-18px) rotate(8deg); }
+}
+
+/* =====================================
+   PART 1 ENDS HERE
+   PART 2 CONTINUES INSIDE <style>
+===================================== */
+</style>
+</head>
+
+
+<body class="locked">
+
+<!-- =====================================
+     05. INTRO PRELOADER
+===================================== -->
+
+<div id="introScreen">
+  <div class="intro-content">
+    <p class="intro-small">Preparing Something Special 4 u.... </p>
+
+    <div class="intro-sentence" id="introSentence">
+      <span class="intro-word">Just</span>
+      <span class="intro-word">a</span>
+      <span class="intro-word">moment</span>
+      <span class="intro-word">Jey</span>
+    </div>
+
+    <div class="intro-heart">♡</div>
+  </div>
+</div>
+
+
+<!-- =====================================
+     06. PASSWORD LOCK SCREEN
+===================================== -->
+
+<div id="lockScreen">
+
+  <div class="lock-card" id="lockCard">
+
+    <div class="lock-icon">
+  <img
+    src="/images /profile.png"
+    alt="anime profile"
+  >
+</div>
+
+    <h1>Well, well, well...</h1>
+
+    <p>
+      Someone finally prepared something special you.
+      Unfortunately, Security has trust issues. ♡ No imposters allowed 
+    </p>
+    <p>plaease enter the secrete word.....if you are really Jehucal</p>
+
+    <div class="password-wrap">
+      <input
+        type="password"
+        id="passwordInput"
+        placeholder="Enter your secret password"
+        autocomplete="off"
+        aria-label="Secret password"
+      >
+    </div>
+
+    <button class="primary-btn" id="unlockBtn">
+      It's Me Jehucal♡
+    </button>
+
+    <button class="hint-btn" id="hintBtn">
+      Need a hint? Don't embarrass yourself 😂
+    </button>
+
+    <div class="lock-message" id="lockMessage" aria-live="polite"></div>
+
+  </div>
+</div>
+
+
+<!-- =====================================
+     07. MAIN WEBSITE
+===================================== -->
+
+<main id="mainWebsite">
+
+  <!-- HERO -->
+
+  <section class="hero" id="home">
+
+    <div class="hero-decoration one">✧</div>
+    <div class="hero-decoration two">♡</div>
+
+    <div class="hero-content">
+
+      <span class="hero-tag">A little corner of the internet ♡</span>
+
+      <h1>
+        welcome Here 
+        <span class="hero-name">Jehucal</span>
+        This is for you
+      </h1>
+
+      <p class="hero-description">
+        No special occasion. No complicated explanation.
+        Just a little something made with thought, creativity
+        and a person who apparently takes up quite some time thinking about you. 😂
+      </p>
+
+     
+        So...We gonna start with something simple  The  question you never saw coming....
+        
+         <div class="hero-question">
+        Would u actually dump your boyfriend if i asked u to be mine? 👀
+      </div>
+
+      <div class="hero-buttons">
+
+        <button class="yes-btn" id="yesBtn">
+          Yes, absolutely ♡
+        </button>
+
+        <button class="no-btn" id="noBtn">
+          No
+        </button>
+
+      </div>
+
+      <p class="tease-message" id="teaseMessage"></p>
+
+      <div class="yes-response" id="yesResponse">
+        Nice Choice! 😂❤️
+
+        <br>
+
+        Your honesty is well appreciated......n yes I'm keeping this screenshot for future reference 🤧
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================
+       08. WHY YOU'RE AMAZING
+  ===================================== -->
+
+  <section class="section" id="amazing">
+
+    <div class="section-heading">
+
+      <div class="eyebrow">A few things worth mentioning</div>
+
+      <h2>Why I thought You deserve a website to say u are <span class="gold-text">Amazing</span></h2>
+
+      <p>
+        Some things are obvious. Others require a little investigation.
+        Tap a card and find out. ♡ Don't be shy....
+      </p>
+
+    </div>
+
+    <div class="flip-grid">
+
+      <!-- CARD 1 -->
+
+      <div class="flip-card" tabindex="0" role="button"
+           aria-label="Flip card one">
+
+        <div class="flip-inner">
+
+          <div class="flip-front">
+            <span class="card-number">01</span>
+            <div class="card-emoji">
+              🌸 </div>
+            <h3>Your personality</h3>
+            <p>Think you can get away with everything?</p>
+            <span class="flip-instruction">Tap to reveal ↗</span>
+          </div>
+
+          <div class="flip-back">
+            <span class="card-emoji">♡</span>
+            <h3>Actually...</h3>
+            <p>
+              There's something refreshing about the way
+              you are. You make ordinary conversations
+              feel like something worth remembering.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+
+      <!-- CARD 2 -->
+
+      <div class="flip-card" tabindex="0" role="button"
+           aria-label="Flip card two">
+
+        <div class="flip-inner">
+
+          <div class="flip-front">
+            <span class="card-number">02</span>
+            <div class="card-emoji">💝  </div>
+            <h3>Your uniqueness</h3>
+            <p>Don't let this compliment enter your head.</p>
+            <span class="flip-instruction">Tap to reveal ↗</span>
+          </div>
+
+          <div class="flip-back">
+            <span class="card-emoji">🌷</span>
+            <h3>One of a kind</h3>
+            <p>
+              You have your own way of making an impression.
+              It's not something you have to force.
+              It's simply part of who you are.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+
+      <!-- CARD 3 -->
+
+      <div class="flip-card" tabindex="0" role="button"
+           aria-label="Flip card three">
+
+        <div class="flip-inner">
+
+          <div class="flip-front">
+            <span class="card-number">03</span>
+            <div class="card-emoji">
+            🌟
+            </div>
+            <h3>Your smile</h3>
+            <p>Okay, don't get too comfortable.</p>
+            <span class="flip-instruction">Tap to reveal ↗</span>
+          </div>
+
+          <div class="flip-back">
+            <span class="card-emoji">💗</span>
+            <h3>That smile!</h3>
+            <p>
+              There's a certain warmth that comes with
+              seeing you happy. Never underestimate
+              how beautiful genuine happiness is.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+
+      <!-- CARD 4 -->
+
+      <div class="flip-card" tabindex="0" role="button"
+           aria-label="Flip card four">
+
+        <div class="flip-inner">
+
+          <div class="flip-front">
+            <span class="card-number">04</span>
+            <div class="card-emoji">
+          🐇
+            </div>
+            <h3>Your stubbornness</h3>
+            <p>We need to discuss this one.</p>
+            <span class="flip-instruction">Tap to reveal ↗</span>
+          </div>
+
+          <div class="flip-back">
+            <span class="card-emoji">🌸</span>
+            <h3>But seriously...</h3>
+            <p>
+              I admire that you have your own mind.
+              Your determination and individuality
+              are things worth appreciating.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+
+      <!-- CARD 5 -->
+
+      <div class="flip-card" tabindex="0" role="button"
+           aria-label="Flip card five">
+
+        <div class="flip-inner">
+
+          <div class="flip-front">
+            <span class="card-number">05</span>
+            <div class="card-emoji">
+              💐
+            </div>
+            <h3>Our conversations</h3>
+            <p>Even the random ones.</p>
+            <span class="flip-instruction">Tap to reveal ↗</span>
+          </div>
+
+          <div class="flip-back">
+            <span class="card-emoji">❤️</span>
+            <h3>Little moments</h3>
+            <p>
+              It's funny how simple conversations
+              can become memories. Some moments
+              stay with you longer than expected.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+
+      <!-- CARD 6 -->
+
+      <div class="flip-card" tabindex="0" role="button"
+           aria-label="Flip card six">
+
+        <div class="flip-inner">
+
+          <div class="flip-front">
+            <span class="card-number">06</span>
+            <div class="card-emoji">
+            ❤️‍🔥
+            </div>
+            <h3>Simply you</h3>
+            <p>Last one. Take this seriously.</p>
+            <span class="flip-instruction">Tap to reveal ↗</span>
+          </div>
+
+          <div class="flip-back">
+            <span class="card-emoji">💛</span>
+            <h3>No competition</h3>
+            <p>
+              You don't need to be anyone else to be
+              appreciated. Being yourself is already
+              something worth celebrating.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================
+       09. FLIP CARD STYLES
+  ===================================== -->
+
+  <style>
+
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .flip-card {
+      height: 260px;
+      perspective: 1200px;
+      cursor: pointer;
+      border-radius: 22px;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform .75s cubic-bezier(.2,.8,.2,1);
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front,
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      padding: 25px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: var(--soft-shadow);
+    }
+
+    .flip-front {
+      background: white;
+      border: 1px solid #f2e2dc;
+    }
+
+    .flip-back {
+      background: #f4dedb;
+      transform: rotateY(180deg);
+    }
+
+    .card-number {
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      font-size: 10px;
+      color: var(--gold);
+      letter-spacing: 2px;
+      font-weight: 800;
+    }
+
+    .card-emoji {
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+
+    .flip-front h3,
+    .flip-back h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .flip-front p,
+    .flip-back p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .flip-back p {
+      color: #725c5a;
+    }
+
+    .flip-instruction {
+      position: absolute;
+      bottom: 17px;
+      font-size: 10px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    @media (max-width: 700px) {
+      .flip-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 13px;
+      }
+
+      .flip-card {
+        height: 245px;
+      }
+
+      .flip-front,
+      .flip-back {
+        padding: 18px 12px;
+      }
+
+      .flip-front h3,
+      .flip-back h3 {
+        font-size: 18px;
+      }
+
+      .flip-front p,
+      .flip-back p {
+        font-size: 11px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .flip-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+
+
+
+  </style>
+
+
+  <!-- PART 2 ENDS HERE -->
+
+
+<!-- =====================================
+     10. PHOTO GALLERY
+===================================== -->
+
+<section class="section" id="gallery">
+
+  <div class="section-heading">
+    <div class="eyebrow">Things To Hold-on To</div>
+    <h2>A Collection Of <span class="gold-text">Memories</span></h2>
+    <p>
+      A few moments deserve more than just a place in the imaginary world....
+      Let's give them one here. ♡
+    </p>
+  </div>
+
+  <div class="gallery-grid">
+
+    <!-- EDIT HERE: Replace image filenames with your own photos -->
+
+    <button class="gallery-item" data-index="0" aria-label="Open photo 1">
+      <img src="/images /20261223_204234.jpg" alt="A special memory" loading="lazy">
+      <span>A blurry moment made special♡</span>
+    </button>
+
+    <button class="gallery-item" data-index="1" aria-label="Open photo 2">
+      <img src="/images /20261225_215907.jpg" alt="A beautiful memory" loading="lazy">
+      <span>Day in a life</span>
+    </button>
+
+    <button class="gallery-item" data-index="2" aria-label="Open photo 3">
+      <img src="/images /20261223_193221.jpg" alt="A favourite photograph" loading="lazy">
+      <span>Always at heart✨</span>
+    </button>
+
+    <button class="gallery-item" data-index="3" aria-label="Open photo 4">
+      <img src="/images /20261225_220012.jpg" alt="A special photograph" loading="lazy">
+      <span>Those visits 🥰</span>
+    </button>
+
+  </div>
+
+  <p class="gallery-note">
+    P.S.Would have made this section a gallery of your own beautiful photos......If not for the inconvenience❤️😂
+  </p>
+
+</section>
+
+
+<!-- =====================================
+     11. LIGHTBOX
+===================================== -->
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+
+  <button class="lightbox-close" id="closeLightbox"
+          aria-label="Close gallery">×</button>
+
+  <button class="lightbox-nav prev" id="prevPhoto"
+          aria-label="Previous photo">‹</button>
+
+  <div class="lightbox-content">
+
+    <img id="lightboxImage" src="" alt="Gallery photograph">
+
+    <div class="lightbox-controls">
+
+      <button id="zoomOut" aria-label="Zoom out">−</button>
+      <button id="resetZoom">Reset</button>
+      <button id="zoomIn" aria-label="Zoom in">+</button>
+      <button id="downloadPhoto">↓ Download</button>
+
+    </div>
+
+    <p class="lightbox-counter" id="photoCounter">1 / 6</p>
+
+  </div>
+
+  <button class="lightbox-nav next" id="nextPhoto"
+          aria-label="Next photo">›</button>
+
+</div>
+
+
+<!-- =====================================
+     12. GALLERY STYLES
+===================================== -->
+
+<style>
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  height: 290px;
+  border-radius: 19px;
+  background: #f0dedb;
+  padding: 0;
+  text-align: left;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .7s var(--ease);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+.gallery-item span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 35px 15px 16px;
+  background: linear-gradient(transparent, rgba(30,20,20,.7));
+  color: white;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+}
+
+.gallery-note {
+  text-align: center;
+  margin-top: 25px;
+  color: var(--muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 11000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(30,20,25,.96);
+  padding: 65px 55px 30px;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#lightboxImage {
+  max-width: 100%;
+  max-height: 72%;
+  object-fit: contain;
+  transition: transform .3s ease;
+  transform-origin: center;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 15px;
+  right: 22px;
+  background: transparent;
+  color: white;
+  font-size: 38px;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 45%;
+  background: rgba(255,255,255,.13);
+  color: white;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  font-size: 30px;
+}
+
+.lightbox-nav.prev {
+  left: 10px;
+}
+
+.lightbox-nav.next {
+  right: 10px;
+}
+
+.lightbox-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 22px;
+}
+
+.lightbox-controls button {
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+}
+
+.lightbox-counter {
+  color: white;
+  font-size: 11px;
+  margin-top: 13px;
+}
+
+@media(max-width:650px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+  }
+
+  .gallery-item {
+    height: 220px;
+  }
+
+  .lightbox {
+    padding-left: 35px;
+    padding-right: 35px;
+  }
+}
+
+</style>
+
+
+<!-- =====================================
+     13. OPEN WHEN... ENVELOPES
+===================================== -->
+
+<section class="section" id="letters">
+
+  <div class="section-heading">
+    <div class="eyebrow">A little something for every mood</div>
+    <h2>Open When... <span class="gold-text">♡</span></h2>
+    <p>
+      Three little envelopes. Three different reasons
+      to smile. Choose one.
+    </p>
+  </div>
+
+  <div class="envelope-grid">
+
+    <button class="envelope" data-letter="happy">
+      <span class="envelope-icon">💌</span>
+      <strong>Open when you're happy</strong>
+      <small>Because happiness deserves company.</small>
+      <span class="envelope-open">Open letter ↗</span>
+    </button>
+
+    <button class="envelope" data-letter="sad">
+      <span class="envelope-icon">🌷</span>
+      <strong>Open when you're having a bad day</strong>
+      <small>A little reminder that tomorrow exists.</small>
+      <span class="envelope-open">Open letter ↗</span>
+    </button>
+
+    <button class="envelope" data-letter="miss">
+      <span class="envelope-icon">❤️</span>
+      <strong>Open when you miss me</strong>
+      <small>Well, this is getting interesting. 😂</small>
+      <span class="envelope-open">Open letter ↗</span>
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- LETTER MODAL -->
+
+<div class="letter-modal" id="letterModal" aria-hidden="true">
+
+  <div class="letter-paper">
+
+    <button class="letter-close" id="closeLetter"
+            aria-label="Close letter">×</button>
+
+    <div class="letter-decoration">♡</div>
+
+    <p class="eyebrow">A little note for you</p>
+
+    <h2 id="letterTitle">Dear you...</h2>
+
+    <div class="letter-body" id="letterBody"></div>
+
+    <div class="letter-signature">
+      With a little affection, <br>
+      Maxwell♡
+    </div>
+
+  </div>
+
+</div>
+
+
+<style>
+
+.envelope-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.envelope {
+  background: white;
+  border: 1px solid #f0dfda;
+  padding: 28px 17px;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 230px;
+  box-shadow: var(--soft-shadow);
+  transition: transform .35s var(--ease);
+}
+
+.envelope:hover {
+  transform: translateY(-7px);
+}
+
+.envelope-icon {
+  font-size: 42px;
+  margin-bottom: 17px;
+}
+
+.envelope strong {
+  font-family: 'Playfair Display',serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.envelope small {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 10px 0 18px;
+}
+
+.envelope-open {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 800;
+  margin-top: auto;
+}
+
+.letter-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  background: rgba(39,27,29,.75);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.letter-modal.active {
+  display: flex;
+}
+
+.letter-paper {
+  position: relative;
+  width: min(480px,100%);
+  max-height: 85vh;
+  overflow-y: auto;
+  background: var(--cream);
+  padding: 45px 30px;
+  border-radius: 5px;
+  box-shadow: var(--soft-shadow);
+  animation: responseIn .5s var(--ease);
+}
+
+.letter-close {
+  position: absolute;
+  right: 17px;
+  top: 10px;
+  background: none;
+  font-size: 30px;
+  color: var(--muted);
+}
+
+.letter-decoration {
+  font-size: 35px;
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.letter-paper h2 {
+  font-family: 'Playfair Display',serif;
+  text-align: center;
+  font-size: 30px;
+  margin-bottom: 22px;
+}
+
+.letter-body {
+  color: #75615e;
+  font-size: 14px;
+  line-height: 2;
+  white-space: pre-line;
+}
+
+.letter-signature {
+  font-family: 'Great Vibes',cursive;
+  color: var(--gold);
+  font-size: 27px;
+  text-align: right;
+  margin-top: 30px;
+}
+
+@media(max-width:650px) {
+  .envelope-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .envelope {
+    min-height: 190px;
+  }
+}
+
+</style>
+
+
+<!-- =====================================
+     14. ASK ABOUT JEHUCAL MINI-AI
+===================================== -->
+
+<section class="section" id="miniAI">
+
+  <div class="section-heading">
+
+    <div class="eyebrow">The unofficial information desk</div>
+
+    <h2>Ask About <span class="gold-text">Maxwell</span></h2>
+
+    <p>
+      Have a question you're too shy to ask him?
+      Well... this little assistant might know a thing or two. 👀
+    </p>
+
+  </div>
+
+  <div class="chat-card">
+
+    <div class="chat-header">
+
+      <div class="chat-avatar">
+       
+        <div class="mini-ai-avatar">
+  <img src="/images /1798046131832.jpg" alt="Jehucal AI Avatar">
+</div>
+
+      </div>
+
+      <div>
+        <strong>Maxie's little assistant</strong>
+        <span><i class="online-dot"></i> Available for questioning 😂</span>
+      </div>
+
+    </div>
+
+    <div class="chat-intro">
+      Hello, curious human! 😂
+
+      <br>
+
+      Ask me something about Maxwell.
+      I'll answer what I know... and keep the secrets I don't.
+    </div>
+
+    <div class="suggestion-area">
+
+      <button class="suggestion-chip" data-question="When is his birthday?">
+        🎂 His birthday?
+      </button>
+
+      <button class="suggestion-chip" data-question="Does he like me?">
+        ❤️ Does he like me?
+      </button>
+
+      <button class="suggestion-chip" data-question="Would he date me?">
+        👀 Would he date me?
+      </button>
+
+      <button class="suggestion-chip" data-question="What are his goals?">
+        ✨ His goals?
+      </button>
+
+    </div>
+
+    <div class="chat-messages" id="chatMessages" aria-live="polite">
+
+      <div class="chat-bubble bot">
+        So, what would you like to know? Don't be shy. 😂
+      </div>
+
+    </div>
+
+    <form class="chat-input-area" id="chatForm">
+
+      <input
+        type="text"
+        id="chatInput"
+        placeholder="Ask me anything..."
+        autocomplete="off"
+        maxlength="250"
+        required
+      >
+
+      <button type="submit" aria-label="Send question">
+        ↑
+      </button>
+
+    </form>
+
+    <p class="chat-disclaimer">
+      A playful offline assistant. Answers are based on
+      information entered by Maxwell, not live AI.
+    </p>
+
+  </div>
+
+</section>
+
+
+<style>
+
+.chat-card {
+  width: min(620px,100%);
+  margin: auto;
+  background: white;
+  border: 1px solid #f0e0dc;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: var(--soft-shadow);
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #f4dfdc;
+  padding: 20px;
+}
+
+.chat-avatar {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  background: white;
+  border-radius: 50%;
+  font-size: 24px;
+}
+
+.mini-ai-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--gold);
+  box-shadow: 0 5px 18px rgba(189,150,96,.25);
+  flex-shrink: 0;
+}
+
+.mini-ai-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.chat-header strong {
+  display: block;
+  font-size: 13px;
+}
+
+.chat-header span {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.online-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #70ae83;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+.chat-intro {
+  margin: 18px 18px 10px;
+  background: var(--cream);
+  padding: 15px;
+  border-radius: 15px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.suggestion-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 17px;
+}
+
+.suggestion-chip {
+  background: #faeeeb;
+  color: #966c70;
+  border: 1px solid #efd9d6;
+  border-radius: 30px;
+  padding: 9px 12px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.chat-messages {
+  height: 290px;
+  overflow-y: auto;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #fffcf9;
+}
+
+.chat-bubble {
+  max-width: 85%;
+  padding: 13px 15px;
+  border-radius: 17px;
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.chat-bubble.bot {
+  align-self: flex-start;
+  background: #f4dfdc;
+  border-bottom-left-radius: 4px;
+}
+
+.chat-bubble.user {
+  align-self: flex-end;
+  background: var(--charcoal);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-input-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  border-top: 1px solid #f3e8e4;
+}
+
+.chat-input-area input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #efdfdc;
+  border-radius: 30px;
+  padding: 13px 16px;
+  font-size: 12px;
+  background: var(--cream);
+}
+
+.chat-input-area button {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--pink-dark);
+  color: white;
+  font-size: 22px;
+}
+
+.chat-disclaimer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 9px;
+  padding: 0 15px 18px;
+}
+
+@media(max-width:450px) {
+  .chat-messages {
+    height: 260px;
+  }
+
+  .suggestion-chip {
+    font-size: 9px;
+  }
+}
+
+</style>
+
+
+<!-- =====================================
+     PART 3 ENDS HERE
+     PART 4 CONTINUES INSIDE MAIN
+===================================== -->
+
+<!-- =====================================
+     15. FINAL JAVASCRIPT
+===================================== -->
+
+<script>
+
+/* =====================================
+   01. EDITABLE SETTINGS
+===================================== */
+
+// EDIT HERE: Change the password.
+const SECRET_PASSWORD = "1234";
+
+// EDIT HERE: Change the hint.
+const PASSWORD_HINT = "I told you..... u'll need something.👀";
+
+// EDIT HERE: Personalise the welcome message.
+const WELCOME_MESSAGE = "Yeah it's really you.... 😂❤️";
+
+
+/* =====================================
+   02. PRELOADER
+===================================== */
+
+const introScreen = document.getElementById("introScreen");
+const introSentence = document.getElementById("introSentence");
+
+setTimeout(() => {
+  introSentence.classList.add("pulse-once");
+}, 4050);
+
+setTimeout(() => {
+  introScreen.classList.add("fade-out");
+
+  document.body.classList.remove("locked");
+}, 4900);
+
+
+/* =====================================
+   03. CONFETTI FUNCTION
+===================================== */
+
+function celebrate() {
+
+  if (typeof confetti !== "function") return;
+
+  const duration = 1600;
+  const end = Date.now() + duration;
+
+  const defaults = {
+    startVelocity: 30,
+    spread: 360,
+    ticks: 65,
+    gravity: 0.9,
+    zIndex: 15000,
+    scalar: 0.9
+  };
+
+  function randomInRange(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+
+  const interval = setInterval(() => {
+
+    const timeLeft = end - Date.now();
+
+    if (timeLeft <= 0) {
+      clearInterval(interval);
+      return;
+    }
+
+    const particleCount = 35 * (timeLeft / duration);
+
+    confetti({
+      ...defaults,
+      particleCount,
+      origin: {
+        x: randomInRange(0.1, 0.9),
+        y: Math.random() * 0.5
+      }
+    });
+
+  }, 220);
+
+}
+
+
+/* =====================================
+   04. PASSWORD GATEKEEPER
+===================================== */
+
+const passwordInput = document.getElementById("passwordInput");
+const unlockBtn = document.getElementById("unlockBtn");
+const hintBtn = document.getElementById("hintBtn");
+const lockMessage = document.getElementById("lockMessage");
+const lockCard = document.getElementById("lockCard");
+const lockScreen = document.getElementById("lockScreen");
+const mainWebsite = document.getElementById("mainWebsite");
+
+const wrongMessages = [
+  "Nope! Even the password is avoiding you. 😂",
+  "Interesting attempt. Completely incorrect though. 😭",
+  "Access denied. Your detective skills need work.",
+  "Are you guessing or actually trying? 👀",
+  "Wrong! The secret is still safe. Try again. 😂"
+];
+
+let errorIndex = 0;
+
+unlockBtn.addEventListener("click", checkPassword);
+
+passwordInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    checkPassword();
+  }
+});
+
+function checkPassword() {
+
+  const enteredPassword = passwordInput.value.trim();
+
+  if (!enteredPassword) {
+    lockMessage.textContent = "You need to enter something first. 😂";
+    return;
+  }
+
+  if (enteredPassword === SECRET_PASSWORD) {
+
+    lockMessage.textContent = WELCOME_MESSAGE;
+
+    unlockBtn.disabled = true;
+    unlockBtn.textContent = "Welcome! ♡";
+
+    celebrate();
+
+    setTimeout(() => {
+
+      lockScreen.classList.add("unlocking");
+
+      mainWebsite.classList.add("visible");
+
+      document.body.classList.remove("locked");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "instant"
+      });
+
+    }, 1100);
+
+  } else {
+
+    lockMessage.textContent =
+      wrongMessages[errorIndex % wrongMessages.length];
+
+    errorIndex++;
+
+    lockCard.classList.remove("lock-shake");
+
+    void lockCard.offsetWidth;
+
+    lockCard.classList.add("lock-shake");
+
+    passwordInput.value = "";
+    passwordInput.focus();
+
+  }
+
+}
+
+hintBtn.addEventListener("click", () => {
+  lockMessage.textContent = PASSWORD_HINT;
+});
+
+
+/* =====================================
+   05. HERO YES BUTTON
+===================================== */
+
+const yesBtn = document.getElementById("yesBtn");
+const yesResponse = document.getElementById("yesResponse");
+
+yesBtn.addEventListener("click", () => {
+
+  celebrate();
+
+  yesResponse.classList.add("show");
+
+  yesBtn.textContent = "Excellent choice! ❤️";
+
+});
+
+
+/* =====================================
+   06. FASTER DODGING NO BUTTON
+===================================== */
+
+const noBtn = document.getElementById("noBtn");
+const teaseMessage = document.getElementById("teaseMessage");
+
+const teasingMessages = [
+  "Nice try, fast fingers! 😂",
+  "Oops, missed again!",
+  "That button is broken. Just pick Yes. 😭",
+  "You know you want to click Yes anyway.",
+  "Your determination is impressive. Unfortunately...",
+  "The button has chosen freedom. 😂",
+  "Not today! Try the other one. ❤️"
+];
+
+let teaseIndex = 0;
+let lastDodge = 0;
+
+function dodgeButton() {
+
+  const now = Date.now();
+
+  if (now - lastDodge < 170) return;
+
+  lastDodge = now;
+
+  const maxX = Math.min(
+    window.innerWidth * 0.35,
+    120
+  );
+
+  const maxY = 85;
+
+  const x = (Math.random() - 0.5) * 2 * maxX;
+  const y = (Math.random() - 0.5) * 2 * maxY;
+
+  noBtn.style.transform =
+    `translate(${x}px, ${y}px) rotate(${Math.random() * 14 - 7}deg)`;
+
+  teaseMessage.textContent =
+    teasingMessages[teaseIndex % teasingMessages.length];
+
+  teaseIndex++;
+
+}
+
+// Desktop: dodge when pointer gets close.
+noBtn.addEventListener("pointerenter", dodgeButton);
+
+// Mobile: dodge when finger approaches.
+noBtn.addEventListener("touchstart", event => {
+  event.preventDefault();
+  dodgeButton();
+}, { passive: false });
+
+// Also dodge on click.
+noBtn.addEventListener("click", event => {
+  event.preventDefault();
+  dodgeButton();
+});
+
+
+/* =====================================
+   07. INTERACTIVE FLIP CARDS
+===================================== */
+
+document.querySelectorAll(".flip-card").forEach(card => {
+
+  function flipCard() {
+    card.classList.toggle("flipped");
+  }
+
+  card.addEventListener("click", flipCard);
+
+  card.addEventListener("keydown", event => {
+
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      flipCard();
+    }
+
+  });
+
+});
+
+
+/* =====================================
+   08. PHOTO GALLERY
+===================================== */
+
+// EDIT HERE: Keep these filenames in the same
+// order as your gallery images above.
+
+const galleryPhotos = [
+  "/images /20261223_204234.jpg",
+  "/images /20261225_215907.jpg",
+  "/images /20261223_193221.jpg",
+  "/images /20261225_220012.jpg"
+];
+
+let currentPhoto = 0;
+let zoomLevel = 1;
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const photoCounter = document.getElementById("photoCounter");
+
+function showPhoto(index) {
+
+  currentPhoto =
+    (index + galleryPhotos.length) % galleryPhotos.length;
+
+  zoomLevel = 1;
+
+  lightboxImage.src = galleryPhotos[currentPhoto];
+
+  lightboxImage.style.transform = "scale(1)";
+
+  photoCounter.textContent =
+    `${currentPhoto + 1} / ${galleryPhotos.length}`;
+
+}
+
+function openLightbox(index) {
+
+  showPhoto(index);
+
+  lightbox.classList.add("active");
+
+  lightbox.setAttribute("aria-hidden", "false");
+
+  document.body.style.overflow = "hidden";
+
+}
+
+function closeLightbox() {
+
+  lightbox.classList.remove("active");
+
+  lightbox.setAttribute("aria-hidden", "true");
+
+  document.body.style.overflow = "";
+
+}
+
+document.querySelectorAll(".gallery-item").forEach(item => {
+
+  item.addEventListener("click", () => {
+
+    openLightbox(Number(item.dataset.index));
+
+  });
+
+});
+
+document.getElementById("closeLightbox")
+  .addEventListener("click", closeLightbox);
+
+document.getElementById("nextPhoto")
+  .addEventListener("click", () => {
+    showPhoto(currentPhoto + 1);
+  });
+
+document.getElementById("prevPhoto")
+  .addEventListener("click", () => {
+    showPhoto(currentPhoto - 1);
+  });
+
+document.getElementById("zoomIn")
+  .addEventListener("click", () => {
+
+    zoomLevel = Math.min(zoomLevel + 0.25, 3);
+
+    lightboxImage.style.transform =
+      `scale(${zoomLevel})`;
+
+  });
+
+document.getElementById("zoomOut")
+  .addEventListener("click", () => {
+
+    zoomLevel = Math.max(zoomLevel - 0.25, 0.5);
+
+    lightboxImage.style.transform =
+      `scale(${zoomLevel})`;
+
+  });
+
+document.getElementById("resetZoom")
+  .addEventListener("click", () => {
+
+    zoomLevel = 1;
+
+    lightboxImage.style.transform = "scale(1)";
+
+  });
+
+// Download the currently selected image.
+document.getElementById("downloadPhoto")
+  .addEventListener("click", async () => {
+
+    const imageUrl = galleryPhotos[currentPhoto];
+
+    try {
+
+      const response = await fetch(imageUrl);
+
+      if (!response.ok) {
+        throw new Error("Image unavailable");
+      }
+
+      const blob = await response.blob();
+
+      const temporaryUrl = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+
+      link.href = temporaryUrl;
+
+      link.download =
+        `Jehucal-Memory-${currentPhoto + 1}.jpg`;
+
+      document.body.appendChild(link);
+
+      link.click();
+
+      link.remove();
+
+      URL.revokeObjectURL(temporaryUrl);
+
+    } catch (error) {
+
+      // Fallback: open the image for manual saving.
+      window.open(imageUrl, "_blank");
+
+    }
+
+  });
+
+// Keyboard gallery controls.
+document.addEventListener("keydown", event => {
+
+  if (!lightbox.classList.contains("active")) return;
+
+  if (event.key === "Escape") closeLightbox();
+
+  if (event.key === "ArrowRight") {
+    showPhoto(currentPhoto + 1);
+  }
+
+  if (event.key === "ArrowLeft") {
+    showPhoto(currentPhoto - 1);
+  }
+
+});
+
+
+/* =====================================
+   09. OPEN WHEN... LETTERS
+===================================== */
+
+// EDIT HERE: Customise all three letters.
+
+const letters = {
+
+  happy: {
+    title: "For your happy moments ♡",
+
+    body: `Dear Jeyyy,
+
+If you're reading this while smiling, please continue.
+
+You deserve moments that make your heart feel light.
+Enjoy them without overthinking everything.
+
+And if something particularly funny happened,
+I expect the full story. Not a summary. 😂
+
+Keep smiling, princess.
+
+You deserve beautiful days.`
+  },
+
+  sad: {
+    title: "A little reminder 🌷",
+
+    body: `Hey Jehucal,
+
+First things first, take a breath.
+
+Not every day will be perfect, and that's okay.
+You don't have to have everything figured out today.
+
+Be kind to yourself.
+Give yourself time.
+Remember how much potential you carry.
+
+And please don't forget that one difficult day
+doesn't define your entire story.
+
+Tomorrow is another opportunity. ♡`
+  },
+
+  miss: {
+    title: "Oh, you miss me? 👀",
+
+    body: `Well, well, well...
+
+Look who's thinking about me. 😂
+
+I was wondering when this moment would arrive.
+
+Seriously though, I hope this little corner
+reminds you that some people are worth
+having around.
+
+And apparently, I'm one of them. 😌
+
+Now go about your day, princess.
+
+But don't forget to smile. ❤️`
+  }
+
+};
+
+const letterModal = document.getElementById("letterModal");
+const letterTitle = document.getElementById("letterTitle");
+const letterBody = document.getElementById("letterBody");
+
+document.querySelectorAll(".envelope").forEach(envelope => {
+
+  envelope.addEventListener("click", () => {
+
+    const letter = letters[envelope.dataset.letter];
+
+    if (!letter) return;
+
+    letterTitle.textContent = letter.title;
+
+    letterBody.textContent = letter.body;
+
+    letterModal.classList.add("active");
+
+    letterModal.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+
+  });
+
+});
+
+function closeLetterModal() {
+
+  letterModal.classList.remove("active");
+
+  letterModal.setAttribute("aria-hidden", "true");
+
+  document.body.style.overflow = "";
+
+}
+
+document.getElementById("closeLetter")
+  .addEventListener("click", closeLetterModal);
+
+
+/* =====================================
+   10. MINI-AI KNOWLEDGE BASE
+===================================== */
+
+const jehucalKnowledge = {
+
+  birthday: {
+    keywords: [
+      "birthday",
+      "born",
+      "birth date",
+      "date of birth",
+      "dob",
+      "when were you born",
+      "how old"
+    ],
+    answers: [
+      "Max's birthday is January 7, 2005! 🎂 That makes him a January baby—don't forget the cake, Jehucal. 😂",
+      "He came into the world on January 7, 2005. Mark your calendar, Jehucal Kasungami! 🎉",
+      "January 7, 2005! So if you're ever wondering when to spoil him, now you know. 😉"
+    ]
+  },
+
+  feelings: {
+    keywords: [
+      "does he like me",
+      "do you like me",
+      "like me",
+      "love me",
+      "feelings for me",
+      "does he love me",
+      "am i special"
+    ],
+    answers: [
+      "Yes, definitely, Jehucal! ❤️ Let's just say you're far from an ordinary person in his world.",
+      "Is that even a question, Jehucal Kasungami? You're definitely someone special to him. 👀",
+      "He wouldn't have gone out of his way to build this whole site just for you if you weren't special to him. 😂❤️"
+    ]
+  },
+
+  dating: {
+    keywords: [
+      "date me",
+      "dating",
+      "relationship",
+      "be together",
+      "girlfriend",
+      "would he date",
+      "want to date",
+      "go out with me"
+    ],
+    answers: [
+      "He's open to something meaningful with someone he genuinely likes, Jehucal—something honest, comfortable, and built to last. ❤️",
+      "Max isn't into rushing things just for the sake of it. He'd rather build something real and peaceful with the right person… like you, maybe? 👀",
+      "Would he date you? Between you and me, Jehucal Kasungami, you might just have to ask him yourself to get the full answer. 😉"
+    ]
+  },
+
+  dreams: {
+    keywords: [
+      "dreams",
+      "goals",
+      "ambition",
+      "future",
+      "plans",
+      "career",
+      "what does he want"
+    ],
+    answers: [
+      "One of Max's biggest dreams is to become genuinely successful in Graphic Design and Web Development. 💻✨",
+      "He really wants to grow into a strong family pillar one day—someone his wife, kids, and family will always be proud of. ❤️",
+      "Above all, Jehucal, he's working hard to keep learning and become someone he can genuinely be proud of."
+    ]
+  },
+
+  hobbies: {
+    keywords: [
+      "hobby",
+      "hobbies",
+      "free time",
+      "what does he enjoy",
+      "what does he do for fun",
+      "activity",
+      "activities"
+    ],
+    answers: [
+      "He really enjoys Graphic Designing—give him a blank canvas and he'll lose track of time. 🎨",
+      "Coding is definitely one of his favourites (case in point: this very site, Jehucal!). 😂",
+      "Video games? Te saana, but aleshako mwe! 🤧",
+      "Basically anything that involves looking at a screen—video editing, picture editing, designing, or coding."
+    ]
+  },
+
+  favouriteFood: {
+    keywords: [
+      "food",
+      "eat",
+      "favourite food",
+      "favorite food",
+      "dish",
+      "meal"
+    ],
+    answers: [
+      "One of Maxie's all-time favourites is soya chunks! Don't underestimate a good plate of soya. 😂",
+      "He loves a good plate of rice—simple, classic, and always hits the spot.",
+      "Baked stuff! If you ever want to win him over, Jehucal, just bring something freshly baked. 🥐"
+    ]
+  },
+
+  favouriteColour: {
+    keywords: [
+      "colour",
+      "color",
+      "favourite colour",
+      "favorite color"
+    ],
+    answers: [
+      "Red is definitely one of Max's favourite colours! Bold and classic. ❤️",
+      "He really likes blue—calm, clean, and timeless. 💙",
+      "Of course, black! You can never go wrong with black. 🖤"
+    ]
+  },
+
+  favouriteMusic: {
+    keywords: [
+      "music",
+      "artist",
+      "song",
+      "listen",
+      "singer",
+      "rapper"
+    ],
+    answers: [
+      "One of his top artists is Umusepela Chile! 🔥",
+      "He listens to a lot of G.U.C—great vibes and uplifting music.",
+      "NF is definitely on his playlist too. If you know NF, Jehucal, you know Max has great taste! 🎧"
+    ]
+  },
+
+  personality: {
+    keywords: [
+      "personality",
+      "character",
+      "what is he like",
+      "describe him",
+      "who is he"
+    ],
+    answers: [
+      "Max is someone full of big ideas, quiet ambition, and a strong creative side.",
+      "He's constantly learning, growing, and discovering new things about himself—never one to stay stagnant.",
+      "Let's just say he's the type who expresses how he feels by building whole websites for someone like you, Jehucal Kasungami. 😂❤️"
+    ]
+  }
+
+};
+
+
+/* =====================================
+   11. MINI-AI RESPONSE ENGINE
+===================================== */
+
+const fallbackReplies = [
+  "That one you'll have to ask him yourself, Jehucal! 👀 I'm not getting into trouble for spilling that much tea. 😂",
+  "My information department is currently unavailable, Jehucal Kasungami. Please consult Maxwell directly. 😭",
+  "Hmm… that's classified information. I really value my job here! 😂",
+  "Nice question, Jehucal! Unfortunately, that secret requires a face-to-face investigation. 👀"
+];
+
+// Tracks which answer index was last shown for each category
+const answerTrackers = {};
+let fallbackIndex = 0;
+
+const chatForm = document.getElementById("chatForm");
+const chatInput = document.getElementById("chatInput");
+const chatMessages = document.getElementById("chatMessages");
+
+function addChatMessage(message, sender) {
+  const bubble = document.createElement("div");
+  bubble.className = `chat-bubble ${sender}`;
+  // textContent prevents user-entered HTML from being executed
+  bubble.textContent = message;
+  chatMessages.appendChild(bubble);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function normaliseQuestion(question) {
+  return question
+    .toLowerCase()
+    .replace(/[^\w\s]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function getNextResponse(key, answers) {
+  if (answerTrackers[key] === undefined) {
+    answerTrackers[key] = 0;
+  }
+
+  const reply = answers[answerTrackers[key]];
+  // Move to the next answer, looping back to the start once all have been shown
+  answerTrackers[key] = (answerTrackers[key] + 1) % answers.length;
+
+  return reply;
+}
+
+function getJehucalAnswer(question) {
+  const cleanQuestion = normaliseQuestion(question);
+
+  for (const [key, category] of Object.entries(jehucalKnowledge)) {
+    const matched = category.keywords.some(keyword => {
+      const cleanKeyword = normaliseQuestion(keyword);
+      return cleanQuestion.includes(cleanKeyword);
+    });
+
+    if (matched) {
+      return getNextResponse(key, category.answers);
+    }
+  }
+
+  const response = fallbackReplies[fallbackIndex % fallbackReplies.length];
+  fallbackIndex++;
+  return response;
+}
+
+function askJehucal(question) {
+  const cleanQuestion = question.trim();
+  if (!cleanQuestion) return;
+
+  addChatMessage(cleanQuestion, "user");
+  chatInput.value = "";
+
+  // Natural-feeling response delay
+  setTimeout(() => {
+    const answer = getJehucalAnswer(cleanQuestion);
+    addChatMessage(answer, "bot");
+  }, 450);
+}
+
+chatForm.addEventListener("submit", event => {
+  event.preventDefault();
+  askJehucal(chatInput.value);
+});
+
+
+/* =====================================
+   12. SUGGESTED QUESTION CHIPS
+===================================== */
+
+document.querySelectorAll(".suggestion-chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    askJehucal(chip.dataset.question);
+  });
+});
+
+
+/* =====================================
+   13. MODAL BACKGROUND CLOSING
+===================================== */
+
+letterModal.addEventListener("click", event => {
+  if (event.target === letterModal) {
+    closeLetterModal();
+  }
+});
+
+lightbox.addEventListener("click", event => {
+  if (event.target === lightbox) {
+    closeLightbox();
+  }
+});
+
+/* =====================================
+   14. FINAL TOUCHES
+===================================== */
+
+// Prevent accidental page interaction before unlocking.
+document.body.classList.add("locked");
+
+</script>
+
+
+<!-- =====================================
+     16. FOOTER
+===================================== -->
+
+<footer class="site-footer">
+
+  <div class="footer-heart">♡</div>
+
+  <h2>And That's A Wrap Jehucal.</h2>
+
+  <p>
+    Hey 🤧 and don't be too hyped by this.....i still need to be talking to u after this.
+  </p>
+
+  <div class="footer-credit">
+    Designed with creativity & affection
+    <br>
+    <span>Jehucal © 2026</span>
+  </div>
+
+</footer>
+
+
+<style>
+
+/* =====================================
+   17. FOOTER STYLES
+===================================== */
+
+.site-footer {
+  text-align: center;
+  padding: 65px 20px 35px;
+  background: #f4dfdc;
+}
+
+.footer-heart {
+  font-size: 32px;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+.site-footer h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  margin-bottom: 13px;
+}
+
+.site-footer p {
+  max-width: 420px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.footer-credit {
+  margin-top: 35px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(189,150,96,.25);
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 2;
+  letter-spacing: 1px;
+}
+
+.footer-credit span {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+
+/* =====================================
+   18. RESPONSIVE ADJUSTMENTS
+===================================== */
+
+@media(max-width:600px) {
+
+  .section {
+    padding: 65px 0;
+  }
+
+  .hero {
+    padding-top: 85px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .hero-buttons {
+    gap: 12px;
+  }
+
+  .yes-btn,
+  .no-btn {
+    min-width: 140px;
+    padding: 14px 17px;
+    font-size: 12px;
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+}
+
+.compliment-avatar {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 12px;
+  transition: transform 0.4s ease;
+}
+
+.flip-card:hover .compliment-avatar {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+</style>
+
+
+<!-- =====================================
+     END OF WEBSITE
+===================================== -->
+
+</main>
+
+</body>
+</html>
